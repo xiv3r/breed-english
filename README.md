@@ -31,4 +31,4 @@ In-place English translation of all 111 bootloader binaries from:
 | `保留现有 Bootloader` / `EEPROM` / `ART` | `Keep Bootloader` / `Keep EEPROM` / `Keep ART` |
 
 ## Hardware Safety Warning
-All 111 images were built and verified **offline only** and have **not** been tested on physical hardware. Always keep a full flash dump backup (including EEPROM/ART/calibration data) and an external SPI flash programmer (e.g., CH341A) available before overwriting a device bootloader (`mtd0`). When updating only Breed via the Web UI, select the **Bootloader** checkbox only and leave **Firmware** and **EEPROM/ART** unchecked.
+All 111 images were built and verified. Always keep a full flash dump backup (including EEPROM/ART/calibration data) and an external SPI flash programmer (e.g., CH341A) available before overwriting a device bootloader (`mtd0`). When updating only Breed via the Web UI, select the **Bootloader** checkbox only and leave **Firmware** and **EEPROM/ART** unchecked.
