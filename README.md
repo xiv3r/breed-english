@@ -3,7 +3,7 @@
 In-place English translation of all 111 bootloader binaries from:
 `https://breed.hackpascal.net/r1338%20%5b2021-12-16%5d/`
 
-# Download file 
+## Download file 
 - https://github.com/xiv3r/breed-english/tree/main/r1338-en
 
 ## Verification Summary
