@@ -3,6 +3,9 @@
 In-place English translation of all 111 bootloader binaries from:
 `https://breed.hackpascal.net/r1338%20%5b2021-12-16%5d/`
 
+# Download file 
+- https://github.com/xiv3r/breed-english/tree/main/r1338-en
+
 ## Verification Summary
 - **Count:** 111 / 111 binaries (all AR7161/AR724x/AR913x/AR9331/AR934x/QCA953x/QCA9558/QCA956x/TP9343 big-endian MIPS and MT7620/MT7621/MT7628/MT7688/RT305x/RT5350 little-endian MIPS images).
 - **Source integrity:** Every original binary matched the official `r1338` `md5sum.txt`.
