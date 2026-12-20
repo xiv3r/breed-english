@@ -1,37 +1,34 @@
-# Breed r1338 (2021-12-16) — English Translated Pack (All 111 Binaries)
+# Breed Complete Mirror (breed.hackpascal.net) — English Translated (382 Unique Images)
 
-In-place English translation of all 111 bootloader binaries from:
-`https://breed.hackpascal.net/r1338%20%5b2021-12-16%5d/`
+Individually translated (in-place) English builds of **all unique bootloader binaries** hosted on `https://breed.hackpascal.net/`:
 
-## Download file 
-- https://github.com/xiv3r/breed-english/tree/main/r1338-en
+## Archive Layout
+| Folder | Images | Notes |
+| --- | --- | --- |
+| `latest/` | `114` | Root directory images (includes all `14` `r1416 [2022-07-24]` binaries — verified 100% MD5-identical to `r1416/` — plus newer `hiwifi-hc5961`, `zte-e8820s`, and `wdr6500v2`) |
+| `r1338/` | `111` | `r1338 [2021-12-16]` release (reused from verified `r1338-en/`) |
+| `r1337/` | `111` | `r1337 [2021-12-15]` release |
+| `EOL/` | `46` | Legacy end-of-life images (`r1163` and `r1080`) |
+| **Total** | **`382`** | Each folder includes `md5sum.txt` and `sha256sum.txt` |
 
-## Verification Summary
-- **Count:** 111 / 111 binaries (all AR7161/AR724x/AR913x/AR9331/AR934x/QCA953x/QCA9558/QCA956x/TP9343 big-endian MIPS and MT7620/MT7621/MT7628/MT7688/RT305x/RT5350 little-endian MIPS images).
-- **Source integrity:** Every original binary matched the official `r1338` `md5sum.txt`.
-- **In-place translation:**
-  - `5,622` C strings replaced (117 unique strings across the set, NUL-padded to exact original slot lengths).
-  - `1,947` HTML template blocks replaced (padded back to exact original byte lengths with trailing HTML comments/spaces so every hardcoded `BE32`/`LE32` template length and pointer stays unchanged).
-  - Zero remaining CJK/fullwidth characters in valid UTF-8 strings across `.rodata` of all 111 images.
-  - Zero byte changes outside translated string/HTML slots in any decompressed payload.
-- **Preserved byte-for-byte / identically:**
-  - Bootstrap stubs (everything before container magic `0x37540178`).
-  - Per-file LZMA1 parameters (`lc=0,lp=2,pb=2,dict=32MiB` on 43 images; `lc=1,lp=2,pb=2,dict=32MiB` on 68 images), `load_addr`/`entry_addr` (`0x80100000` on 108 images; `0xa0100000` on `hiwifi-hc5962`, `r6220`, and `xiaomi-r3g`), and `0xFF` trailing partition padding (`breed-ar9344-wndr4300-nand.bin` kept at exactly `0x1c000` / `114,688` bytes).
-  - Serial/telnet CLI strings (already English), board/GPIO/LED/UART configs, flash offsets, form `name`/`id`/`value`/`action` attributes, template placeholders (`<%=...%>`, `<%@content%>`), printf specifiers (`%s`, `%u`, `%.*s`), and `add_flash_layout(...)` keys.
-- **Offline checks passed:**
-  - `111 / 111` passed `xz --format=lzma -t` and Python raw `LZMA1` round-trip decompression.
-  - `1,399 / 1,399` `<script>` blocks across all HTML templates passed `node --check`.
-  - All outputs stayed strictly smaller than or equal to original size (`-901 B` to `+0 B`); largest output is `breed-mt7621-r6220.bin` (`120,821` B / `0x1d7f5`, `2,059` B headroom before `0x1e000`).
-- **Checksums:** See `md5sum.txt` and `sha256sum.txt` in this folder.
+> Note: `r1416 [2022-07-24]/` is not duplicated because all `14` of its `.bin` files matched the `latest/` root copies byte-for-byte (verified via MD5).
 
-## Key UI Term Mapping
-| Original | English UI |
-| --- | --- |
-| `公版 (0x50000)` | `Reference (0x50000)` |
-| `精简 (0x40000)` | `Compact (0x40000)` |
-| `常规固件` / `编程器固件` | `Standard Firmware` / `Full Flash Dump` |
-| `Breed 内部` | `Breed Internal` |
-| `保留现有 Bootloader` / `EEPROM` / `ART` | `Keep Bootloader` / `Keep EEPROM` / `Keep ART` |
+## Translation & Binary Preservation Details
+- **Source verification:** `latest` (113/113 listed in `md5sum.txt`; `breed-qca9561-wdr6500v2.bin` matches `EOL/breed-qca9561-wdr6500v2-r1080.bin`), `r1337` (111/111), `r1338` (111/111), and `EOL` (46/46) all verified before translation.
+- **Strictly in-place:** Every C string (`214` unique strings total across all 4 releases) was NUL-padded to its exact original byte slot, and every HTML template (including `r1416` JS-driven templates with ES6 template literals, `backup.html`, overclock/DDR pages, and device-specific notes) was padded back to its exact original byte length so all hardcoded `BE32`/`LE32` template lengths and pointers remain untouched.
+- **Zero code/function changes:**
+  - Bootstrap stubs (before container magic `0x37540178`) kept byte-for-byte identical (zero CRC32 polynomials found in any of the 382 bootstraps).
+  - Container header validation required `load_addr == entry_addr in (0x80100000, 0xa0100000)` and valid `comp_len` (handles `breed-qca9561-wdr6500v2.bin` which has `37540178` inside a MIPS instruction at `0x31c` before its real header at `0x2014`).
+  - Per-file LZMA1 parameters (`lc=0` or `lc=1`, `lp=2`, `pb=2`, `dict=32MiB`) and explicit LE64 `uncomp_sz` preserved identically.
+  - Per-file `load_addr`/`entry_addr` (`0xa0100000` preserved on `latest` `hiwifi-hc5961`, `hiwifi-hc5962`, `r6220`, `xiaomi-r3g`, `zte-e8820s`, and `r1337`/`r1338` `hiwifi-hc5962`, `r6220`, `xiaomi-r3g`).
+  - Trailing `0xFF` partition padding preserved (`latest/breed-ar9344-wndr4300-nand.bin` kept at `135,168` B / `0x21000`; `r1337`/`r1338` `wndr4300-nand` kept at `114,688` B / `0x1c000`).
+  - Serial/telnet CLI strings (already English), board/GPIO/LED/UART configs, flash offsets, `<%=...%>`/`<%@...%>` placeholders, printf specifiers (`%s`, `%u`, `%.*s`, `%llx`, `%u%c`), form attributes, and `add_flash_layout(...)` key arguments kept intact.
+
+## Verification
+- `382 / 382` images are smaller than or equal to their original size (`0` files grew).
+- `382 / 382` passed `xz --format=lzma -t` and Python raw `LZMA1` round-trip verification.
+- Every `<script>` block in every translated HTML template passed `node --check`.
+- Zero leftover CJK/fullwidth characters in valid UTF-8 strings across `.rodata`, and zero stray byte diffs outside the translated string/HTML slots.
 
 ## Hardware Safety Warning
-All 111 images were built and verified. Always keep a full flash dump backup (including EEPROM/ART/calibration data) and an external SPI flash programmer (e.g., CH341A) available before overwriting a device bootloader (`mtd0`). When updating only Breed via the Web UI, select the **Bootloader** checkbox only and leave **Firmware** and **EEPROM/ART** unchecked.
+All `382` binaries were translated and verified. Always keep a full flash dump backup (including EEPROM/ART/calibration data) and an external SPI flash programmer (e.g., CH341A) available before overwriting a device bootloader (`mtd0`). When updating only Breed via the Web UI, select the **Bootloader** checkbox only and leave **Firmware** and **EEPROM/ART** unchecked.
